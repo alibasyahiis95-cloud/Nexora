@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexora Cloud - Premium Cheats Gateway</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght=400;600;700&family=Plus+Jakarta+Sans:wght=400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-main: #06060c;
+            --bg-card: #0d0d18;
+            --accent-glow: #6366F1;
+            --accent-cyan: #00F2FE;
+            --accent-red: #ef4444;
+            --accent-dana: #118EEA; /* Warna Khas DANA */
+            --text-main: #F3F4F6;
+            --text-muted: #9CA3AF;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { background-color: var(--bg-main); color: var(--text-main); overflow-x: hidden; padding-bottom: 80px; }
+
+        header {
+            width: 100%; padding: 20px 8%; display: flex; justify-content: space-between; align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05); background: rgba(6, 6, 12, 0.8); backdrop-filter: blur(10px);
+            position: sticky; top: 0; z-index: 100;
+        }
+
+        .logo { font-family: 'Space Grotesk', sans-serif; font-size: 1.5rem; font-weight: 700; letter-spacing: 1px; cursor: pointer; }
+        .logo span { color: var(--accent-cyan); text-shadow: 0 0 10px rgba(0, 242, 254, 0.5); }
+
+        /* LAYER KETIKA USER DIBANNED */
+        #banned_screen {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: #000; z-index: 99999; color: var(--accent-red); text-align: center;
+            align-items: center; justify-content: center; flex-direction: column; font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .hero { text-align: center; padding: 60px 5% 40px 5%; }
+        .hero h1 { font-family: 'Space Grotesk', sans-serif; font-size: 2.8rem; margin-bottom: 15px; background: linear-gradient(to right, #fff, #868B98); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero p { color: var(--text-muted); max-width: 600px; margin: 0 auto 30px auto; }
+
+        .pricing-container { max-width: 1200px; margin: 0 auto; padding: 0 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 25px; }
+        .card { background: var(--bg-card); border: 1px solid rgba(255, 255, 255, 0.03); border-radius: 16px; padding: 30px 25px; display: flex; flex-direction: column; justify-content: space-between; position: relative; transition: all 0.3s ease; }
+        .card:hover { border-color: var(--accent-glow); transform: translateY(-5px); box-shadow: 0 10px 30px rgba(99, 102, 241, 0.15); }
+        .card.featured { border: 1px solid var(--accent-cyan); background: linear-gradient(180deg, #111126 0%, var(--bg-card) 100%); }
+        .badge { position: absolute; top: -12px; right: 20px; background: var(--accent-cyan); color: #000; padding: 4px 12px; font-size: 0.75rem; font-weight: 700; border-radius: 4px; }
+        .card h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1.5rem; margin-bottom: 15px; color: #fff; }
+        .card select { width: 100%; padding: 10px; background: #151526; border: 1px solid rgba(255, 255, 255, 0.1); color: #fff; border-radius: 6px; margin-bottom: 20px; font-weight: 600; }
+        
+        .features-list { list-style: none; margin-bottom: 30px; border-top: 1px solid rgba(255, 255, 255, 0.05); padding-top: 15px; }
+        .features-list li { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 10px; display: flex; align-items: center; gap: 10px; }
+        .features-list li::before { content: "✓"; color: var(--accent-cyan); font-weight: bold; }
+
+        .btn-buy { width: 100%; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); color: #fff; padding: 12px 0; border-radius: 8px; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+        .card:hover .btn-buy, .card.featured .btn-buy { background: linear-gradient(45deg, var(--accent-glow), var(--accent-cyan)); border: none; color: #fff; box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3); }
+
+        /* MODAL POPUP */
+        .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(4, 4, 8, 0.85); backdrop-filter: blur(5px); z-index: 1000; align-items: center; justify-content: center; }
+        .modal-box { background: #0f0f1d; border: 1px solid rgba(255, 255, 255, 0.08); padding: 30px; border-radius: 12px; width: 90%; max-width: 440px; position: relative; }
+        .close-modal { position: absolute; top: 15px; right: 20px; font-size: 1.5rem; cursor: pointer; color: var(--text-muted); }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; font-size: 0.85rem; margin-bottom: 6px; color: var(--text-muted); }
+        .form-group input { width: 100%; padding: 12px; background: #151526; border: 1px solid rgba(255, 255, 255, 0.08); color: #fff; border-radius: 6px; }
+
+        .payment-alert { background: rgba(17, 142, 234, 0.1); border: 1px solid var(--accent-dana); color: #fff; font-size: 0.85rem; padding: 10px; border-radius: 6px; margin-bottom: 15px; text-align: center; font-weight: 600; }
+        .owner-number-box { background: rgba(0, 242, 254, 0.05); border: 1px dashed var(--accent-cyan); border-radius: 8px; padding: 15px; text-align: center; margin-top: 15px; }
+        .owner-number-box h4 { font-family: 'Space Grotesk', sans-serif; font-size: 1.4rem; color: #fff; text-shadow: 0 0 10px rgba(0, 242, 254, 0.3); }
+
+        .btn-submit { width: 100%; background: linear-gradient(45deg, var(--accent-glow), var(--accent-cyan)); color: #fff; border: none; padding: 12px; border-radius: 6px; font-weight: 600; cursor: pointer; margin-top: 15px; }
+        .btn-download { display: block; text-align: center; width: 100%; background: #22c55e; color: #fff; padding: 10px; border-radius: 6px; font-weight: 600; text-decoration: none; margin-top: 10px; font-size: 0.9rem; }
+
+        /* ====== DASHBOARD RAHASIA OWNER ====== */
+        #adminDashboard { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #06060c; z-index: 2000; padding: 40px 5%; overflow-y: auto; }
+        .admin-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 15px; }
+        .admin-table { width: 100%; border-collapse: collapse; margin-top: 20px; background: #0d0d18; border-radius: 8px; overflow: hidden; }
+        .admin-table th, .admin-table td { padding: 15px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .admin-table th { background: #151526; color: var(--accent-cyan); font-family: 'Space Grotesk'; }
+        .btn-ban { background: var(--accent-red); color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-weight: bold; }
+        .btn-unban { background: #3b82f6; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-weight: bold; }
+        .admin-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 30px; }
+    </style>
+</head>
+<body>
+
+    <!-- LAYER KETIKA USER DIBANNED -->
+    <div id="banned_screen">
+        <h1 style="font-size: 3.5rem; margin-bottom: 20px;">🛑 AKSES DITOLAK 🛑</h1>
+        <p style="font-size: 1.2rem; color: #fff;">Gmail atau Perangkat Anda telah di-BANNED oleh Owner NexoraCloud.</p>
+    </div>
+
+    <!-- HEADER -->
+    <header>
+        <div class="logo" onclick="triggerAdmin()">Nexora<span>Cloud</span></div>
+        <button style="background:transparent; border:1px solid rgba(255,255,255,0.2); color:var(--text-muted); padding:5px 10px; border-radius:4px; cursor:pointer; font-size:0.75rem;" onclick="bukaPanelManual()">Owner Login</button>
+    </header>
+
+    <section class="hero">
+        <h1>Premium Cheats Gateway</h1>
+        <p>Pilih paket durasi cheat non-root andalanmu. Proses gampang, aman, file unduhan siap pakai.</p>
+    </section>
+
+    <!-- KARTU PRODUK -->
+    <main class="pricing-container">
+        <div class="card">
+            <h3 id="title_drip">DRIP CLIENT NO ROOT</h3>
+            <select id="select_drip"></select>
+            <ul class="features-list"><li>No Root Needed</li><li>Bypass Anti-Cheat Smooth</li><li>File Format: APKs</li></ul>
+            <button class="btn-buy" onclick="checkoutProduk('drip')">Beli Sekarang</button>
+        </div>
+        <div class="card featured">
+            <span class="badge">HOT ITEM</span>
+            <h3 id="title_hg">HG CHEATS NON ROOT</h3>
+            <select id="select_hg"></select>
+            <ul class="features-list"><li>Bypass AP Aktif</li><li>Gacor Teruji Anti-Lag</li><li>File Format: APK</li></ul>
+            <button class="btn-buy" onclick="checkoutProduk('hg')">Beli Sekarang</button>
+        </div>
+        <div class="card">
+            <h3 id="title_prime">PRIME HOOK NON ROOT</h3>
+            <select id="select_prime"></select>
+            <ul class="features-list"><li>V33 Release Terbaru</li><li>Fitur Hook Premium</li><li>File Format: APKs</li></ul>
+            <button class="btn-buy" onclick="checkoutProduk('prime')">Beli Sekarang</button>
+        </div>
+    </main>
+
+    <!-- MODAL PEMBELIAN -->
+    <div class="modal-overlay" id="orderModal">
+        <div class="modal-box">
+            <span class="close-modal" onclick="tutupModal()">&times;</span>
+            <h3 style="margin-bottom: 15px; font-family: 'Space Grotesk'; text-align: center;">Konfirmasi Pembelian</h3>
+            
+            <!-- ALERT METHOD ONLY DANA -->
+            <div class="payment-alert">💙 METODE PEMBAYARAN: ONLY DANA 💙</div>
+
+            <form onsubmit="handleFormClose(event)">
+                <div class="form-group"><label>Nama Pengguna</label><input type="text" id="inp_nama" required></div>
+                <div class="form-group"><label>Masukkan Gmail</label><input type="email" id="inp_gmail" required></div>
+                <div class="form-group"><label>Produk Pilihan</label><input type="text" id="inp_produk_pilihan" readonly style="background:#0d0d18; color:var(--accent-cyan); font-weight:bold;"></div>
+                <div class="owner-number-box"><p>Salin otomatis nomor DANA / WA Owner:</p><h4 id="owner_phone">0000</h4></div>
+                <button type="submit" class="btn-submit">Selesai & Catat Nomor DANA</button>
+                <a href="#" id="btn_download_link" target="_blank" class="btn-download" style="display:none;">📥 Unduh File Cheat (MediaFire)</a>
+            </form>
+        </div>
+    </div>
+
+    <!-- ====== DASHBOARD RAHASIA OWNER ====== -->
+    <div id="adminDashboard">
+        <div class="admin-header">
+            <h2>Nexora Control Center 👑</h2>
+            <button onclick="keluarAdmin()" class="btn-unban" style="background:#4b5563;">Keluar Panel</button>
+        </div>
+        <div class="admin-grid">
+            <div>
+                <h3>Daftar Gmail Pengunjung / Pembeli</h3>
+                <table class="admin-table">
+                    <thead><tr><th>Nama</th><th>Gmail</th><th>Paket Di-Klik</th><th>Aksi</th></tr></thead>
+                    <tbody id="tabel_logs"><tr><td colspan="4">Belum ada data...</td></tr></tbody>
+                </table>
+            </div>
+            <div>
+                <h3>Daftar Blacklist (Banned)</h3>
+                <table class="admin-table">
+                    <thead><tr><th>Gmail Terblokir</th><th>Aksi</th></tr></thead>
+                    <tbody id="tabel_banned"><tr><td colspan="2">Belum ada data banned...</td></tr></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ========================================================
+        // ⚙️ SETUP MANUAL KONTROL OWNER (GANTI DI SINI) ⚙️
+        // ========================================================
+        const CONFIG_OWNER = {
+            passwordAdmin: "owner123", 
+            nomorWhatsApp: "085943491427", // Nomor WA lo sekaligus nomor DANA lo
+            drip: { nama: "DRIP CLIENT NO ROOT", linkDownload: "https://www.mediafire.com/file/wqd0oajklddqerc/DRIPCLIENT_v3.5_NEW.apks/file", pilihanHarga: [{durasi:"1 DAY",harga:"25K"},{durasi:"3 DAY",harga:"35K"},{durasi:"7 DAY",harga:"60K"},{durasi:"15 DAY",harga:"110K"},{durasi:"30 DAY",harga:"160K"}] },
+            hg: { nama: "HG CHEATS NON ROOT", linkDownload: "https://www.mediafire.com/file/hw0s0tght9ktauu/BYPASS+AP.apk/file", pilihanHarga: [{durasi:"1 DAY",harga:"25K"},{durasi:"7 DAY",harga:"50K"},{durasi:"10 DAY",harga:"70K"},{durasi:"30 DAY",harga:"110K"}] },
+            prime: { nama: "PRIME HOOK NON ROOT", linkDownload: "https://www.mediafire.com/file/jxusnmum2p209x3/PMD-V33-RELEASE.apks/file", pilihanHarga: [{durasi:"1 DAY",harga:"25K"},{durasi:"3 DAY",harga:"30K"},{durasi:"7 DAY",harga:"50K"},{durasi:"10 DAY",harga:"60K"}] }
+        };
+
+        let clickCount = 0;
+        let currentKey = "";
+
+        if(!localStorage.getItem('owner_logs')) localStorage.setItem('owner_logs', JSON.stringify([]));
+        if(!localStorage.getItem('owner_banned')) localStorage.setItem('owner_banned', JSON.stringify([]));
+
+        window.onload = function() {
+            cekStatusBannedLokal();
+            document.getElementById('owner_phone').innerText = CONFIG_OWNER.nomorWhatsApp;
+            
+            document.getElementById('title_drip').innerText = CONFIG_OWNER.drip.nama; 
+            renderDropdown('select_drip', CONFIG_OWNER.drip.pilihanHarga);
+            
+            document.getElementById('title_hg').innerText = CONFIG_OWNER.hg.nama; 
+            renderDropdown('select_hg', CONFIG_OWNER.hg.pilihanHarga);
+            
+            document.getElementById('title_prime').innerText = CONFIG_OWNER.prime.nama; 
+            renderDropdown('select_prime', CONFIG_OWNER.prime.pilihanHarga);
+        };
+
+        function renderDropdown(id, data) {
+            const s = document.getElementById(id); s.innerHTML = "";
+            data.forEach(i => { let o = document.createElement('option'); o.value = `${i.durasi} - ${i.harga}`; o.innerText = `${i.durasi} : Rp ${i.harga}`; s.appendChild(o); });
+        }
+
+        function checkoutProduk(key) {
+            currentKey = key;
+            document.getElementById('orderModal').style.display = 'flex';
+            document.getElementById('btn_download_link').style.display = 'none';
+            const val = document.getElementById("select_" + key).value;
+            document.getElementById('inp_produk_pilihan').value = CONFIG_OWNER[key].nama + " (" + val + ")";
+        }
+
+        function tutupModal() { document.getElementById('orderModal').style.display = 'none'; }
+
+        function handleFormClose(e) {
+            e.preventDefault();
+            const nama = document.getElementById('inp_nama').value;
+            const gmail = document.getElementById('inp_gmail').value.trim().toLowerCase();
+            const paket = document.getElementById('inp_produk_pilihan').value;
+            const nomorHp = CONFIG_OWNER.nomorWhatsApp;
+
+            let listBanned = JSON.stringify(localStorage.getItem('owner_banned'));
+            if(listBanned.includes(gmail)) {
+                localStorage.setItem('banned_permanen', 'true');
+                document.getElementById('banned_screen').style.display = 'flex';
+                return;
+            }
+
+            let logs = JSON.parse(localStorage.getItem('owner_logs'));
+            logs.unshift({ nama: nama, gmail: gmail, produk: paket });
+            localStorage.setItem('owner_logs', JSON.stringify(logs));
+
+            const btnDownload = document.getElementById('btn_download_link');
+            btnDownload.href = CONFIG_OWNER[currentKey].linkDownload;
+            btnDownload.style.display = 'block';
+
+            navigator.clipboard.writeText(nomorHp).then(function() {
+                alert(`⚠️ DATA TERSIMPAN!\n\n1. Nomor DANA/WA Owner (${nomorHp}) disalin otomatis.\n2. Pembayaran hanya via DANA.\n3. Tombol UNDUH FILE warna hijau sekarang sudah aktif di bawah!`);
+            }).catch(function() {
+                alert(`Silakan hubungi DANA/WA Owner: ${nomorHp}`);
+            });
+        }
+
+        function triggerAdmin() {
+            clickCount++;
+            if (clickCount >= 5) { clickCount = 0; bukaPanelManual(); }
+        }
+
+        function bukaPanelManual() {
+            const p = prompt("Masukkan Password Owner/Admin:");
+            if (p === CONFIG_OWNER.passwordAdmin) {
+                document.getElementById('adminDashboard').style.display = 'block';
+                muatDataAdmin();
+            } else if(p !== null) { alert("Password Salah, Bro!"); }
+        }
+
+        function keluarAdmin() { document.getElementById('adminDashboard').style.display = 'none'; }
+
+        function muatDataAdmin() {
+            let logs = JSON.parse(localStorage.getItem('owner_logs'));
+            const tbodyLogs = document.getElementById('tabel_logs');
+            tbodyLogs.innerHTML = "";
+            if(logs.length === 0) tbodyLogs.innerHTML = "<tr><td colspan='4'>Belum ada data masuk.</td></tr>";
+            logs.forEach((p, index) => {
+                tbodyLogs.innerHTML += `<tr>
+                    <td>${p.nama}</td>
+                    <td><b>${p.gmail}</b></td>
+                    <td>${p.produk}</td>
+                    <td><button class="btn-ban" onclick="banUser('${p.gmail}', ${index})">🔴 Banned</button></td>
+                </tr>`;
+            });
+
+            let banned = JSON.parse(localStorage.getItem('owner_banned'));
+            const tbodyBanned = document.getElementById('tabel_banned');
+            tbodyBanned.innerHTML = "";
+            if(banned.length === 0) tbodyBanned.innerHTML = "<tr><td colspan='2'>Tidak ada yang dibanned.</td></tr>";
+            banned.forEach((b, index) => {
+                tbodyBanned.innerHTML += `<tr>
+                    <td>${b}</td>
+                    <td><button class="btn-unban" onclick="unbanUser(${index})">🔵 Lepas</button></td>
+                </tr>`;
+            });
+        }
+
+        function banUser(gmail, index) {
+            if(confirm(`Yakin ingin BAN & BLOKIR akun ${gmail}?`)) {
+                let banned = JSON.parse(localStorage.getItem('owner_banned'));
+                if(!banned.includes(gmail)) {
+                    banned.push(gmail);
+                    localStorage.setItem('owner_banned', JSON.stringify(banned));
+                }
+                alert(`${gmail} Berhasil masuk daftar hitam.`);
+                muatDataAdmin();
+            }
+        }
+
+        function unbanUser(index) {
+            if(confirm(`Lepas status banned?`)) {
+                let banned = JSON.parse(localStorage.getItem('owner_banned'));
+                banned.splice(index, 1);
+                localStorage.setItem('owner_banned', JSON.stringify(banned));
+                alert(`Status banned berhasil dilepas.`);
+                muatDataAdmin();
+            }
+        }
+
+        function cekStatusBannedLokal() {
+            if(localStorage.getItem('banned_permanen') === 'true') {
+                document.getElementById('banned_screen').style.display = 'flex';
+            }
+        }
+    </script>
+</body>
+</html>
